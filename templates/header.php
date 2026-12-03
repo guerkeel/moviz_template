@@ -1,3 +1,6 @@
+<?php
+session_start();
+?>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -28,8 +31,11 @@
       </form>
 
       <div class="col-md-3 text-end">
-        <button type="button" class="btn btn-outline-primary me-2">Login</button>
-        <button type="button" class="btn btn-primary">Sign-up</button>
-      </div>
+        <?php if (isset($_SESSION["nickname"])): ?>
+          <a href="logout.php" class="btn btn-primary">Se déconnecter</a>
+        <?php else: ?>
+          <a href="login.php" class="btn btn-outline-primary me-2">Login</a>
+          <a href="register.php" class="btn btn-primary">S'inscrire</a>
+        <?php endif; ?>
     </header>
   </div>
