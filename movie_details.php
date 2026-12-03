@@ -1,16 +1,20 @@
 <?php
     require_once 'libs/movie.php';
-    require_once 'templates/header.php';
-    require_once 'movie_details.php';
-
-    $id = $_GET['id'];
-    $movie = getMovieByIndex($id);
+    require_once 'templates/header.php';    
 ?>
 
-<?php if ($movie) : ?>
-    <h1><?= htmlspecialchars($movie['title']) ?></h1>
-    <p><strong>Résumé :</strong> <?= htmlspecialchars($movie['summary']) ?></p>
-    <p><strong>Date de sortie :</strong> <?= htmlspecialchars($movie['release_date']) ?></p>
-<?php endif; ?>
+<div class="container">
+    <?php if (isset($_GET['id']) && !empty($_GET['id'])) {
+        $id = $_GET['id'];
+        $movie = getMovieByIndex($id);
+    ?>
+        <h1><?= htmlspecialchars($movie['title']) ?></h1>
+        <p><strong>Résumé :</strong> <?= htmlspecialchars($movie['summary']) ?></p>
+        <p><strong>Date de sortie :</strong> <?= htmlspecialchars($movie['release_date']) ?></p>
+    <?php } else { ?>
+        <p><strong>Film Introuvable</strong>.</p>
+    <?php } ?>
+</div>
+
 
 <?php require_once 'templates/footer.php'; ?>
