@@ -1,8 +1,9 @@
 <?php 
+  require_once "libs/pdo.php";
   require_once "templates/header.php";  
   require_once "libs/movie.php"; 
 
-  $movies = getMovies();
+  $movies = getMovies($pdo);
 ?>
 
 
@@ -26,10 +27,10 @@
     <?php foreach ($movies as $id => $movie): ?>
         <div class="col-md-4 my-2">
             <div class="card w-100">
-                <img src="<?= htmlspecialchars($movie['img']) ?>" class="card-img-top" alt="<?= htmlspecialchars($movie['title']) ?>">
+                <img src="https://placehold.co/600x400?text=Exemple" class="card-img-top" alt="<?= $movie["title"] ?>">
                 <div class="card-body">
                     <h5 class="card-title"><?= htmlspecialchars($movie['title']) ?></h5>
-                    <a href="movie_details.php?id=<?= $id ?>" class="btn btn-primary">Voir la fiche</a>
+                    <a href="movie_details.php?id=<?= $movie['id'] ?>" class="btn btn-primary">Voir la fiche</a>
                 </div>
         </div>
       </div>

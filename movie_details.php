@@ -1,4 +1,5 @@
 <?php
+    require_once 'libs/pdo.php';
     require_once 'libs/movie.php';
     require_once 'templates/header.php';    
 ?>
@@ -6,7 +7,7 @@
 <div class="container">
     <?php if (isset($_GET['id']) && !empty($_GET['id'])) {
         $id = $_GET['id'];
-        $movie = getMovieByIndex($id);
+        $movie = getMovieById($pdo,$id);
     ?>
         <h1><?= htmlspecialchars($movie['title']) ?></h1>
         <p><strong>Résumé :</strong> <?= htmlspecialchars($movie['summary']) ?></p>
