@@ -13,6 +13,4 @@
     <p><strong>Date de sortie :</strong> <?= htmlspecialchars($movie['release_date']) ?></p>
 <?php endif; ?>
 
-<a href="index.php">Retour à la liste</a>
-
 <?php require_once 'templates/footer.php'; ?>
